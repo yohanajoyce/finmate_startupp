@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinMate — Teman Finansial Mahasiswa</title>
+    <meta name="description" content="FinMate membantu mahasiswa mencatat uang masuk-keluar, memantau saldo, dan membangun kebiasaan finansial yang lebih sehat — langsung dari HP.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Kalau sudah login, langsung lempar ke dashboard — tidak perlu lihat landing/login lagi.
+        if (localStorage.getItem('finmate_current_user')) {
+            window.location.replace('dashboard.html');
+        }
+    </script>
+</head>
+<body class="landing-page">
+
+    <nav class="ln-nav">
+        <div class="ln-wrap">
+            <a href="index.html" class="ln-logo"><span class="ln-logo-mark"><img src="assets/img/logo.png" alt="Logo FinMate"></span>Fin<span>Mate</span></a>
+            <div class="ln-nav-links">
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#tentang">Tentang</a>
+            </div>
+            <div class="ln-nav-actions">
+                <a href="login.html" class="ln-btn ln-btn-ghost">Masuk</a>
+                <a href="register.html" class="ln-btn ln-btn-primary">Daftar Gratis</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="ln-hero">
+        <div class="ln-wrap">
+            <div>
+                <span class="ln-eyebrow">Untuk Mahasiswa Indonesia</span>
+                <h1>Uang jajan habis duluan sebelum tanggal tua? <em>FinMate</em> bantu kamu pantau ke mana perginya.</h1>
+                <p class="ln-lead">FinMate adalah teman finansial mahasiswa — tempat mencatat uang saku, uang makan, sampai ongkos transport, supaya kamu tahu persis kondisi dompetmu kapan saja.</p>
+                <div class="ln-hero-ctas">
+                    <a href="register.html" class="ln-btn ln-btn-gold">Mulai Catat Sekarang</a>
+                    <a href="login.html" class="ln-btn ln-btn-ghost">Sudah punya akun</a>
+                </div>
+                <p class="ln-hero-note">Gratis. Tanpa kartu kredit. Data tersimpan langsung di perangkatmu.</p>
+            </div>
+
+            <div class="ln-receipt-wrap">
+                <div class="ln-receipt">
+                    <div class="ln-receipt-head">
+                        <div class="store">STRUK FINMATE</div>
+                        <div class="date">Senin, 30 Jun — 09.41</div>
+                    </div>
+                    <div class="ln-receipt-line"><span class="label">Uang Saku Bulanan</span><span class="amt-in">+Rp750.000</span></div>
+                    <div class="ln-receipt-line"><span class="label">Makan Siang Kantin</span><span class="amt-out">-Rp15.000</span></div>
+                    <div class="ln-receipt-line"><span class="label">Ongkos Ojol Kampus</span><span class="amt-out">-Rp12.000</span></div>
+                    <div class="ln-receipt-line"><span class="label">Fotokopi Tugas</span><span class="amt-out">-Rp8.000</span></div>
+                    <div class="ln-receipt-total"><span>Sisa Saldo</span><span>Rp715.000</span></div>
+                    <div class="ln-receipt-foot">DICATAT OTOMATIS OLEH FINMATE</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="ln-pains">
+        <div class="ln-wrap">
+            <div class="ln-pain"><strong>Tanggal muda boros, tanggal tua puasa.</strong>Tanpa catatan, gampang lupa ke mana uang saku terpakai.</div>
+            <div class="ln-pain"><strong>Lupa total pengeluaran harian.</strong>Jajan kecil-kecil di kantin sering tidak terasa, padahal jumlahnya besar.</div>
+            <div class="ln-pain"><strong>Susah pisahkan kebutuhan dan keinginan.</strong>Uang transport dan uang nongkrong sering tercampur jadi satu.</div>
+        </div>
+    </section>
+
+    <section class="ln-section" id="fitur">
+        <div class="ln-wrap">
+            <div class="ln-section-head">
+                <h2>Semua yang kamu butuh untuk mulai sadar finansial</h2>
+                <p>Tidak ada fitur ribet ala aplikasi bank korporat. FinMate fokus ke hal yang benar-benar dipakai mahasiswa sehari-hari.</p>
+            </div>
+            <div class="ln-features">
+                <div class="ln-feature-card">
+                    <div class="ln-feature-icon">+/-</div>
+                    <h3>Catat Transaksi</h3>
+                    <p>Tambahkan pemasukan dan pengeluaran dalam hitungan detik, lengkap dengan kategori seperti Uang Saku, Makan, dan Transport.</p>
+                </div>
+                <div class="ln-feature-card">
+                    <div class="ln-feature-icon">Rp</div>
+                    <h3>Saldo Real-time</h3>
+                    <p>Lihat saldo, total masuk, dan total keluar yang otomatis ter-update setiap kali ada transaksi baru.</p>
+                </div>
+                <div class="ln-feature-card">
+                    <div class="ln-feature-icon">≡</div>
+                    <h3>Riwayat Rapi</h3>
+                    <p>Semua transaksi tersusun dalam riwayat yang bisa kamu telusuri dan hapus kapan pun salah catat.</p>
+                </div>
+                <div class="ln-feature-card">
+                    <div class="ln-feature-icon">●</div>
+                    <h3>Privat di Perangkatmu</h3>
+                    <p>Data keuanganmu tersimpan di browser kamu sendiri — bukan untuk dijadikan bahan promosi pihak lain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ln-steps-section" id="cara-kerja">
+        <div class="ln-wrap ln-section">
+            <div class="ln-section-head">
+                <h2>Mulai dalam tiga langkah</h2>
+                <p>Tidak perlu tutorial panjang. Daftar, catat, lalu pantau.</p>
+            </div>
+            <div class="ln-steps">
+                <div class="ln-step">
+                    <span class="num">01</span>
+                    <h3>Buat akun FinMate</h3>
+                    <p>Isi username dan password, langsung masuk ke dashboard tanpa ribet.</p>
+                </div>
+                <div class="ln-step">
+                    <span class="num">02</span>
+                    <h3>Catat uang masuk & keluar</h3>
+                    <p>Setiap kali dapat uang saku atau jajan, catat dalam beberapa detik.</p>
+                </div>
+                <div class="ln-step">
+                    <span class="num">03</span>
+                    <h3>Pantau dan evaluasi</h3>
+                    <p>Cek saldo dan riwayat kapan saja untuk menjaga keuanganmu tetap aman sampai akhir bulan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ln-section" id="tentang">
+        <div class="ln-cta-banner">
+            <div>
+                <h2>Yuk, jadi mahasiswa yang lebih melek finansial.</h2>
+                <p>Daftar gratis dan mulai catat transaksi pertamamu hari ini.</p>
+            </div>
+            <div class="ln-cta-banner-actions">
+                <a href="register.html" class="ln-btn ln-btn-gold">Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="ln-footer">
+        <div class="ln-wrap">
+            <div class="ln-footer-brand">
+                <a href="index.html" class="ln-logo"><span class="ln-logo-mark"><img src="assets/img/logo.png" alt="Logo FinMate"></span>Fin<span>Mate</span></a>
+                <p>Aplikasi pengelola keuangan pribadi untuk mahasiswa, dibangun untuk membantu meningkatkan literasi finansial secara sederhana dan terintegrasi.</p>
+            </div>
+            <div class="ln-footer-meaning">
+                <b>Fin</b> (Financial) + <b>Mate</b> (teman) —<br>
+                "Teman Finansial Mahasiswa"
+            </div>
+        </div>
+        <div class="ln-footer-bottom">&copy; 2026 FinMate. Dibuat untuk mahasiswa Indonesia.</div>
+    </footer>
+
+</body>
+</html>

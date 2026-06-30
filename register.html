@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar | FinMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Kalau sudah login, langsung ke dashboard.
+        if (localStorage.getItem('finmate_current_user')) {
+            window.location.replace('dashboard.html');
+        }
+    </script>
+</head>
+<body class="login-page">
+
+    <a href="index.html" class="ln-back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Kembali ke Beranda
+    </a>
+
+    <div class="login-card">
+        <a href="index.html" class="ln-logo" style="margin-bottom:1.2rem;">
+            <span class="ln-logo-mark"><img src="assets/img/logo.png" alt="Logo FinMate"></span>
+            Fin<span>Mate</span>
+        </a>
+        <h2>Buat Akun</h2>
+        <p class="subtitle">Bergabunglah dengan FinMate hari ini.</p>
+
+        <div id="alertBox"></div>
+
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" id="username" placeholder="Pilih username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" id="password" placeholder="Buat password" required>
+            </div>
+
+            <button type="submit" id="submitBtn">Daftar Sekarang</button>
+        </form>
+
+        <p class="footer-text">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const alertBox = document.getElementById('alertBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('finmate_users') || '{}');
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const users = getUsers();
+
+            if (!username || !password) return;
+
+            if (users[username]) {
+                alertBox.innerHTML = `<div class="alert" style="background:#fff0f0; color:#d63031;">Username sudah terdaftar, silakan pilih yang lain.</div>`;
+                return;
+            }
+
+            users[username] = { password: password };
+            localStorage.setItem('finmate_users', JSON.stringify(users));
+
+            // Langsung loginkan akun baru lalu arahkan ke dashboard — tidak perlu login manual lagi.
+            localStorage.setItem('finmate_current_user', username);
+
+            alertBox.innerHTML = `<div class="alert" style="background:#f0fff4; color:#2f9e44;">Akun berhasil dibuat! Mengalihkan ke dashboard...</div>`;
+            submitBtn.disabled = true;
+            form.style.display = 'none';
+
+            setTimeout(function () {
+                window.location.replace('dashboard.html');
+            }, 900);
+        });
+    </script>
+
+</body>
+</html>

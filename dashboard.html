@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FinMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <nav class="db-nav">
+        <div class="db-nav-inner">
+            <a href="index.html" class="ln-logo">
+                <span class="ln-logo-mark"><img src="assets/img/logo.png" alt="Logo FinMate"></span>
+                Fin<span>Mate</span>
+            </a>
+            <div class="db-user-area">
+                <span class="db-user-pill" id="userLabel"></span>
+                <a class="btn-logout" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="db-main">
+        <div class="db-stats">
+            <div class="db-stat-card">
+                <div class="db-stat-label">Saldo</div>
+                <div class="db-stat-value" id="saldo">Rp 0</div>
+            </div>
+            <div class="db-stat-card">
+                <div class="db-stat-label">Masuk</div>
+                <div class="db-stat-value in" id="masuk">+Rp 0</div>
+            </div>
+            <div class="db-stat-card">
+                <div class="db-stat-label">Keluar</div>
+                <div class="db-stat-value out" id="keluar">-Rp 0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Catat Transaksi Baru</h3>
+            <form id="transaksiForm" class="db-form-grid">
+                <input type="text" name="item" id="item" placeholder="Keterangan" required>
+                <input type="number" name="jumlah" id="jumlah" placeholder="Jumlah" required>
+                <select name="kategori" id="kategori">
+                    <option value="Uang Saku">Uang Saku</option>
+                    <option value="Makan">Makan</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Transport">Shopping</option>
+                    <option value="Transport">Kebutuhan Kos</option>
+                </select>
+                <select name="tipe" id="tipe">
+                    <option value="masuk">Pemasukan</option>
+                    <option value="keluar">Pengeluaran</option>
+                </select>
+                <button type="submit">Simpan</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Riwayat Detail</h3>
+            <table class="db-table">
+                <thead><tr><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+                <tbody id="riwayatBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const user = localStorage.getItem('finmate_current_user');
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+        document.getElementById('userLabel').textContent = user || '';
+
+        function getAllTransaksi() {
+            return JSON.parse(localStorage.getItem('finmate_transaksi') || '{}');
+        }
+
+        function saveAllTransaksi(all) {
+            localStorage.setItem('finmate_transaksi', JSON.stringify(all));
+        }
+
+        function getTransaksi() {
+            const all = getAllTransaksi();
+            if (!all[user]) all[user] = [];
+            return all[user];
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num).toLocaleString('id-ID');
+        }
+
+        function render() {
+            const transaksi = getTransaksi();
+            let totalMasuk = 0, totalKeluar = 0;
+            transaksi.forEach(t => {
+                if (t.tipe === 'masuk') totalMasuk += t.jumlah;
+                else totalKeluar += t.jumlah;
+            });
+            const saldo = totalMasuk - totalKeluar;
+
+            document.getElementById('saldo').textContent = formatRupiah(saldo);
+            document.getElementById('masuk').textContent = '+' + formatRupiah(totalMasuk);
+            document.getElementById('keluar').textContent = '-' + formatRupiah(totalKeluar);
+
+            const tbody = document.getElementById('riwayatBody');
+            tbody.innerHTML = '';
+
+            if (transaksi.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="db-empty">Belum ada transaksi. Catat transaksi pertamamu di atas.</td></tr>`;
+            }
+
+            [...transaksi].reverse().forEach(t => {
+                const tr = document.createElement('tr');
+                const colorVar = t.tipe === 'masuk' ? 'var(--fm-green-dark)' : '#b5482c';
+                const sign = t.tipe === 'masuk' ? '+' : '-';
+                tr.innerHTML = `
+                    <td>${t.item}</td>
+                    <td>${t.kategori}</td>
+                    <td class="amt" style="color: ${colorVar};">${sign} ${formatRupiah(t.jumlah)}</td>
+                    <td><a class="btn-hapus" data-id="${t.id}">Hapus</a></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            tbody.querySelectorAll('.btn-hapus').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    if (!confirm('Hapus transaksi ini?')) return;
+                    const id = this.getAttribute('data-id');
+                    const all = getAllTransaksi();
+                    all[user] = all[user].filter(t => t.id !== id);
+                    saveAllTransaksi(all);
+                    render();
+                });
+            });
+        }
+
+        document.getElementById('transaksiForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const item = document.getElementById('item').value.trim();
+            const jumlah = parseInt(document.getElementById('jumlah').value, 10);
+            const kategori = document.getElementById('kategori').value;
+            const tipe = document.getElementById('tipe').value;
+
+            if (!item || !(jumlah > 0)) return;
+
+            const all = getAllTransaksi();
+            if (!all[user]) all[user] = [];
+            all[user].push({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+                item, jumlah, kategori, tipe
+            });
+            saveAllTransaksi(all);
+            this.reset();
+            render();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            localStorage.removeItem('finmate_current_user');
+            window.location.replace('index.html');
+        });
+
+        render();
+    </script>
+
+</body>
+</html>
